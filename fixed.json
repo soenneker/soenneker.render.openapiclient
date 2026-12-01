@@ -14155,6 +14155,100 @@
         }
       ]
     },
+    "/flow-runs/{flowRunId}/signals/{channelName}": {
+      "post": {
+        "tags": [
+          "Workflow Flows"
+        ],
+        "summary": "Deliver flow run signal",
+        "description": "Deliver a signal to an active flow run on the provided channel. The flow receives the signal\u0027s payload when it waits on that channel. Returns 404 if the flow run doesn\u0027t exist, and 409 if it has already finished.",
+        "operationId": "DeliverFlowRunSignal",
+        "parameters": [
+          {
+            "name": "flowRunId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliverFlowRunSignalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Signal delivered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliverFlowRunSignal201Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/404NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/409Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
+          "500": {
+            "$ref": "#/components/responses/500InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/503ServiceUnavailable"
+          },
+          "200": {
+            "description": "Signal delivered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliverFlowRunSignal201Response"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/0"
+        },
+        {
+          "name": "channelName",
+          "in": "path",
+          "description": "The channel to deliver the signal on. The flow receives it by waiting on this channel. Use 1 to 128 letters, digits, spaces, \u0060.\u0060, \u0060_\u0060 or \u0060-\u0060. URL-encode spaces, as in \u0060hello%20world\u0060.",
+          "required": true,
+          "schema": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9 ._-]\u002B$",
+            "type": "string"
+          },
+          "example": "approval"
+        }
+      ]
+    },
     "/flow-runs/{flowRunId}/steps": {
       "get": {
         "tags": [
@@ -23109,6 +23203,39 @@
               "$ref": "#/components/schemas/GetFlowRun200ResponseAttemptsItem"
             },
             "description": "The flow run\u0027s attempts. A flow run gets a new attempt when it resumes after its process is interrupted; it replays completed steps instead of rerunning them."
+          }
+        }
+      },
+      "DeliverFlowRunSignalRequest": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "description": "The JSON value the flow receives with the signal, up to 250 KB once whitespace is removed. Omit it, or send null, to deliver a signal with no value.",
+            "x-go-type": "json.RawMessage",
+            "nullable": true
+          }
+        }
+      },
+      "DeliverFlowRunSignal201Response": {
+        "required": [
+          "flowRunId",
+          "channelName",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "flowRunId": {
+            "type": "string",
+            "example": "frn-d0hp8fs9c44c73a6f1qg"
+          },
+          "channelName": {
+            "type": "string",
+            "example": "approval"
+          },
+          "id": {
+            "type": "string",
+            "description": "The ID of the delivered signal.",
+            "example": "019a7c1e-6f2b-7c3d-9a41-2f6c8e0b5d17"
           }
         }
       },

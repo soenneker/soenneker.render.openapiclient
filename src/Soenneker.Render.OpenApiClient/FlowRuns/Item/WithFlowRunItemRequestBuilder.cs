@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Render.OpenApiClient.FlowRuns.Item.Signals;
 using Soenneker.Render.OpenApiClient.FlowRuns.Item.Steps;
 using Soenneker.Render.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -18,6 +19,11 @@ namespace Soenneker.Render.OpenApiClient.FlowRuns.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithFlowRunItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The signals property</summary>
+        public global::Soenneker.Render.OpenApiClient.FlowRuns.Item.Signals.SignalsRequestBuilder Signals
+        {
+            get => new global::Soenneker.Render.OpenApiClient.FlowRuns.Item.Signals.SignalsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The steps property</summary>
         public global::Soenneker.Render.OpenApiClient.FlowRuns.Item.Steps.StepsRequestBuilder Steps
         {
