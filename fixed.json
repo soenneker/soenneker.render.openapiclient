@@ -13252,8 +13252,15 @@
           "required": true
         },
         "responses": {
-          "202": {
-            "description": "Workflow version created"
+          "201": {
+            "description": "Workflow version created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateWorkflowVersion201Response"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
@@ -13272,6 +13279,17 @@
           },
           "503": {
             "$ref": "#/components/responses/503ServiceUnavailable"
+          },
+          "200": {
+            "description": "Workflow version created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateWorkflowVersion201Response"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
           }
         }
       }
@@ -15055,6 +15073,71 @@
             "description": "The ID of the sandbox execution.",
             "example": "exe-cph1rs3idesc73a2b2mg"
           }
+        }
+      ]
+    },
+    "/sandboxes/{sandboxId}/execs/{execId}/stop": {
+      "post": {
+        "tags": [
+          "Sandboxes"
+        ],
+        "summary": "Stop execution",
+        "description": "Stop a running command without terminating the sandbox. This operation is\nidempotent when the command has already finished. File-transfer executions\ncannot be stopped with this endpoint.\n",
+        "operationId": "StopSandboxExecution",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/0"
+          },
+          {
+            "name": "sandboxId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "execId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Command stopped or already finished."
+          },
+          "400": {
+            "$ref": "#/components/responses/400BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/404NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
+          "500": {
+            "$ref": "#/components/responses/500InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/503ServiceUnavailable"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/0"
+        },
+        {
+          "$ref": "#/components/parameters/1"
         }
       ]
     },
@@ -23026,7 +23109,7 @@
           }
         }
       },
-      "GetWorkflowVersion200Response": {
+      "CreateWorkflowVersion201Response": {
         "required": [
           "id",
           "workflowId",
@@ -23045,12 +23128,16 @@
           "name": {
             "type": "string"
           },
+          "commitId": {
+            "type": "string",
+            "description": "The full Git commit ID used to build this workflow version. Omitted for image-backed versions."
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
           },
           "status": {
-            "$ref": "#/components/schemas/GetWorkflowVersion200ResponseStatus"
+            "$ref": "#/components/schemas/CreateWorkflowVersion201ResponseStatus"
           }
         }
       },
@@ -24441,6 +24528,10 @@
         "items": {
           "$ref": "#/components/schemas/WorkflowVersionWithCursor"
         }
+      },
+      "GetWorkflowVersion200Response": {
+        "type": "object",
+        "description": "Placeholder schema for path example refs"
       },
       "ListTasks200ResponseSchema": {
         "type": "array",
@@ -28959,7 +29050,7 @@
           ]
         }
       },
-      "GetWorkflowVersion200ResponseStatus": {
+      "CreateWorkflowVersion201ResponseStatus": {
         "enum": [
           "created",
           "building",
@@ -28970,7 +29061,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "GetWorkflowVersion200ResponseStatus",
+          "name": "CreateWorkflowVersion201ResponseStatus",
           "modelAsString": false,
           "values": [
             {

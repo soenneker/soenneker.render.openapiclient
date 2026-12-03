@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Render.OpenApiClient.Models;
+using Soenneker.Render.OpenApiClient.Sandboxes.Item.Execs.Item.Stop;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,6 +18,11 @@ namespace Soenneker.Render.OpenApiClient.Sandboxes.Item.Execs.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithExecItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The stop property</summary>
+        public global::Soenneker.Render.OpenApiClient.Sandboxes.Item.Execs.Item.Stop.StopRequestBuilder Stop
+        {
+            get => new global::Soenneker.Render.OpenApiClient.Sandboxes.Item.Execs.Item.Stop.StopRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Render.OpenApiClient.Sandboxes.Item.Execs.Item.WithExecItemRequestBuilder"/> and sets the default values.
         /// </summary>
