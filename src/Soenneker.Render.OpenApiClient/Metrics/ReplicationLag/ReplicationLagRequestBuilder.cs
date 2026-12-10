@@ -22,7 +22,7 @@ namespace Soenneker.Render.OpenApiClient.Metrics.ReplicationLag
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReplicationLagRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/metrics/replication-lag{?endTime*,resource*,startTime*}", pathParameters)
+        public ReplicationLagRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/metrics/replication-lag{?endTime*,startTime*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,11 @@ namespace Soenneker.Render.OpenApiClient.Metrics.ReplicationLag
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReplicationLagRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/metrics/replication-lag{?endTime*,resource*,startTime*}", rawUrl)
+        public ReplicationLagRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/metrics/replication-lag{?endTime*,startTime*}", rawUrl)
         {
         }
         /// <summary>
-        /// Get seconds of replica lag of a Postgres replica.
+        /// Get the seconds each read replica of a Postgres database is behindits primary. Pass the primary&apos;s ID. Returns one time series per readreplica, labeled `host` with the replica&apos;s ID. High availabilitystandbys are not included.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Soenneker.Render.OpenApiClient.Metrics.ReplicationLag
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get seconds of replica lag of a Postgres replica.
+        /// Get the seconds each read replica of a Postgres database is behindits primary. Pass the primary&apos;s ID. Returns one time series per readreplica, labeled `host` with the replica&apos;s ID. High availabilitystandbys are not included.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,7 +91,7 @@ namespace Soenneker.Render.OpenApiClient.Metrics.ReplicationLag
             return new global::Soenneker.Render.OpenApiClient.Metrics.ReplicationLag.ReplicationLagRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get seconds of replica lag of a Postgres replica.
+        /// Get the seconds each read replica of a Postgres database is behindits primary. Pass the primary&apos;s ID. Returns one time series per readreplica, labeled `host` with the replica&apos;s ID. High availabilitystandbys are not included.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ReplicationLagRequestBuilderGetQueryParameters 
@@ -99,16 +99,6 @@ namespace Soenneker.Render.OpenApiClient.Metrics.ReplicationLag
             /// <summary>Epoch/Unix timestamp of end of time range to return. Defaults to `now()`.</summary>
             [QueryParameter("endTime")]
             public DateTimeOffset? EndTime { get; set; }
-            /// <summary>Postgres ID to query. When multiple resource query params are provided, they are ORed together</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            [QueryParameter("resource")]
-            public string? Resource { get; set; }
-#nullable restore
-#else
-            [QueryParameter("resource")]
-            public string Resource { get; set; }
-#endif
             /// <summary>Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`.</summary>
             [QueryParameter("startTime")]
             public DateTimeOffset? StartTime { get; set; }

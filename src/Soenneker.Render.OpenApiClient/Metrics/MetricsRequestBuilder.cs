@@ -17,6 +17,13 @@ using Soenneker.Render.OpenApiClient.Metrics.InstanceCount;
 using Soenneker.Render.OpenApiClient.Metrics.Memory;
 using Soenneker.Render.OpenApiClient.Metrics.MemoryLimit;
 using Soenneker.Render.OpenApiClient.Metrics.MemoryTarget;
+using Soenneker.Render.OpenApiClient.Metrics.PostgresDatabaseSize;
+using Soenneker.Render.OpenApiClient.Metrics.PostgresLoad;
+using Soenneker.Render.OpenApiClient.Metrics.PostgresReplicationSlotActive;
+using Soenneker.Render.OpenApiClient.Metrics.PostgresReplicationSlotLag;
+using Soenneker.Render.OpenApiClient.Metrics.PostgresReplicationSlotRetainedWal;
+using Soenneker.Render.OpenApiClient.Metrics.PostgresTransactionIdExhaustion;
+using Soenneker.Render.OpenApiClient.Metrics.PostgresTransactionIdExhaustionLimit;
 using Soenneker.Render.OpenApiClient.Metrics.ReplicationLag;
 using Soenneker.Render.OpenApiClient.Metrics.TaskRunsCompleted;
 using Soenneker.Render.OpenApiClient.Metrics.TaskRunsQueued;
@@ -106,6 +113,41 @@ namespace Soenneker.Render.OpenApiClient.Metrics
         public global::Soenneker.Render.OpenApiClient.Metrics.MemoryTarget.MemoryTargetRequestBuilder MemoryTarget
         {
             get => new global::Soenneker.Render.OpenApiClient.Metrics.MemoryTarget.MemoryTargetRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The postgresDatabaseSize property</summary>
+        public global::Soenneker.Render.OpenApiClient.Metrics.PostgresDatabaseSize.PostgresDatabaseSizeRequestBuilder PostgresDatabaseSize
+        {
+            get => new global::Soenneker.Render.OpenApiClient.Metrics.PostgresDatabaseSize.PostgresDatabaseSizeRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The postgresLoad property</summary>
+        public global::Soenneker.Render.OpenApiClient.Metrics.PostgresLoad.PostgresLoadRequestBuilder PostgresLoad
+        {
+            get => new global::Soenneker.Render.OpenApiClient.Metrics.PostgresLoad.PostgresLoadRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The postgresReplicationSlotActive property</summary>
+        public global::Soenneker.Render.OpenApiClient.Metrics.PostgresReplicationSlotActive.PostgresReplicationSlotActiveRequestBuilder PostgresReplicationSlotActive
+        {
+            get => new global::Soenneker.Render.OpenApiClient.Metrics.PostgresReplicationSlotActive.PostgresReplicationSlotActiveRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The postgresReplicationSlotLag property</summary>
+        public global::Soenneker.Render.OpenApiClient.Metrics.PostgresReplicationSlotLag.PostgresReplicationSlotLagRequestBuilder PostgresReplicationSlotLag
+        {
+            get => new global::Soenneker.Render.OpenApiClient.Metrics.PostgresReplicationSlotLag.PostgresReplicationSlotLagRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The postgresReplicationSlotRetainedWal property</summary>
+        public global::Soenneker.Render.OpenApiClient.Metrics.PostgresReplicationSlotRetainedWal.PostgresReplicationSlotRetainedWalRequestBuilder PostgresReplicationSlotRetainedWal
+        {
+            get => new global::Soenneker.Render.OpenApiClient.Metrics.PostgresReplicationSlotRetainedWal.PostgresReplicationSlotRetainedWalRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The postgresTransactionIdExhaustion property</summary>
+        public global::Soenneker.Render.OpenApiClient.Metrics.PostgresTransactionIdExhaustion.PostgresTransactionIdExhaustionRequestBuilder PostgresTransactionIdExhaustion
+        {
+            get => new global::Soenneker.Render.OpenApiClient.Metrics.PostgresTransactionIdExhaustion.PostgresTransactionIdExhaustionRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The postgresTransactionIdExhaustionLimit property</summary>
+        public global::Soenneker.Render.OpenApiClient.Metrics.PostgresTransactionIdExhaustionLimit.PostgresTransactionIdExhaustionLimitRequestBuilder PostgresTransactionIdExhaustionLimit
+        {
+            get => new global::Soenneker.Render.OpenApiClient.Metrics.PostgresTransactionIdExhaustionLimit.PostgresTransactionIdExhaustionLimitRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The replicationLag property</summary>
         public global::Soenneker.Render.OpenApiClient.Metrics.ReplicationLag.ReplicationLagRequestBuilder ReplicationLag

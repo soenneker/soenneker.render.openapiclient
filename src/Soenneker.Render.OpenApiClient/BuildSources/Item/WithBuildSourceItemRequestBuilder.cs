@@ -7,6 +7,7 @@ using Soenneker.Render.OpenApiClient.BuildSources.Item.Builds;
 using Soenneker.Render.OpenApiClient.BuildSources.Item.EnvGroups;
 using Soenneker.Render.OpenApiClient.BuildSources.Item.EnvVars;
 using Soenneker.Render.OpenApiClient.BuildSources.Item.SecretFiles;
+using Soenneker.Render.OpenApiClient.BuildSources.Item.Services;
 using Soenneker.Render.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -40,6 +41,11 @@ namespace Soenneker.Render.OpenApiClient.BuildSources.Item
         public global::Soenneker.Render.OpenApiClient.BuildSources.Item.SecretFiles.SecretFilesRequestBuilder SecretFiles
         {
             get => new global::Soenneker.Render.OpenApiClient.BuildSources.Item.SecretFiles.SecretFilesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The services property</summary>
+        public global::Soenneker.Render.OpenApiClient.BuildSources.Item.Services.ServicesRequestBuilder Services
+        {
+            get => new global::Soenneker.Render.OpenApiClient.BuildSources.Item.Services.ServicesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Render.OpenApiClient.BuildSources.Item.WithBuildSourceItemRequestBuilder"/> and sets the default values.

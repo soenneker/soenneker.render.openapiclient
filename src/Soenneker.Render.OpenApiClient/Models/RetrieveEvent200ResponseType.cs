@@ -172,6 +172,10 @@ namespace Soenneker.Render.OpenApiClient.Models
         #pragma warning disable CS1591
         AutoDeployEnabled,
         #pragma warning restore CS1591
+        [EnumMember(Value = "workflow_version_ended")]
+        #pragma warning disable CS1591
+        WorkflowVersionEnded,
+        #pragma warning restore CS1591
         [EnumMember(Value = "postgres_available")]
         #pragma warning disable CS1591
         PostgresAvailable,

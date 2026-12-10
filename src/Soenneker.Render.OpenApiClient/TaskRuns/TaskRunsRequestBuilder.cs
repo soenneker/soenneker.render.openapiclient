@@ -41,7 +41,7 @@ namespace Soenneker.Render.OpenApiClient.TaskRuns
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TaskRunsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/task-runs{?cursor*,limit*,ownerId,rootTaskRunId*}", pathParameters)
+        public TaskRunsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/task-runs{?cursor*,environment*,limit*,ownerId,project*,rootTaskRunId*}", pathParameters)
         {
         }
         /// <summary>
@@ -49,11 +49,11 @@ namespace Soenneker.Render.OpenApiClient.TaskRuns
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TaskRunsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/task-runs{?cursor*,limit*,ownerId,rootTaskRunId*}", rawUrl)
+        public TaskRunsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/task-runs{?cursor*,environment*,limit*,ownerId,project*,rootTaskRunId*}", rawUrl)
         {
         }
         /// <summary>
-        /// List task runs that match the provided filters. If no filters are provided, all task runs accessible by the authenticated user are returned.
+        /// List task runs that match the provided filters. If no filters are provided, all task runs accessible by the authenticated user are returned.`project` and `environment` return task runs from the workflows in that project or environment. Other filters narrow the result further: a `workflowId` outside the project is rejected, and a `workflowId` or `taskSlug` that names a workflow outside the environment matches nothing.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.Render.OpenApiClient.Models.TaskRunWithCursor&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -130,7 +130,7 @@ namespace Soenneker.Render.OpenApiClient.TaskRuns
             return await RequestAdapter.SendAsync<global::Soenneker.Render.OpenApiClient.Models.CreateTask202Response>(requestInfo, global::Soenneker.Render.OpenApiClient.Models.CreateTask202Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List task runs that match the provided filters. If no filters are provided, all task runs accessible by the authenticated user are returned.
+        /// List task runs that match the provided filters. If no filters are provided, all task runs accessible by the authenticated user are returned.`project` and `environment` return task runs from the workflows in that project or environment. Other filters narrow the result further: a `workflowId` outside the project is rejected, and a `workflowId` or `taskSlug` that names a workflow outside the environment matches nothing.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -180,7 +180,7 @@ namespace Soenneker.Render.OpenApiClient.TaskRuns
             return new global::Soenneker.Render.OpenApiClient.TaskRuns.TaskRunsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List task runs that match the provided filters. If no filters are provided, all task runs accessible by the authenticated user are returned.
+        /// List task runs that match the provided filters. If no filters are provided, all task runs accessible by the authenticated user are returned.`project` and `environment` return task runs from the workflows in that project or environment. Other filters narrow the result further: a `workflowId` outside the project is rejected, and a `workflowId` or `taskSlug` that names a workflow outside the environment matches nothing.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TaskRunsRequestBuilderGetQueryParameters 
@@ -195,6 +195,16 @@ namespace Soenneker.Render.OpenApiClient.TaskRuns
             [QueryParameter("cursor")]
             public string Cursor { get; set; }
 #endif
+            /// <summary>The ID of an environment. Returns only task runs from workflows in this environment.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("environment")]
+            public string? Environment { get; set; }
+#nullable restore
+#else
+            [QueryParameter("environment")]
+            public string Environment { get; set; }
+#endif
             /// <summary>The maximum number of items to return. For details, see [Pagination](https://api-docs.render.com/reference/pagination).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
@@ -207,6 +217,16 @@ namespace Soenneker.Render.OpenApiClient.TaskRuns
 #else
             [QueryParameter("ownerId")]
             public string[] OwnerId { get; set; }
+#endif
+            /// <summary>The ID of a project. Returns only task runs from workflows in this project.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("project")]
+            public string? Project { get; set; }
+#nullable restore
+#else
+            [QueryParameter("project")]
+            public string Project { get; set; }
 #endif
             /// <summary>An array of root task run IDs to filter on</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

@@ -16,7 +16,7 @@ namespace Soenneker.Render.OpenApiClient.Sandboxes.Item.Runs
     public partial class RunsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Render.OpenApiClient.sandboxes.item.runs.item collection</summary>
-        /// <param name="position">The command run operation to authorize. Use `sync` for a buffered response or `stream` for server-sent events.</param>
+        /// <param name="position">The command run operation to authorize. Use `sync` for a buffered response, `stream` for server-sent events, or `session` for a WebSocket that also carries the command&apos;s stdin.</param>
         /// <returns>A <see cref="global::Soenneker.Render.OpenApiClient.Sandboxes.Item.Runs.Item.WithOperationItemRequestBuilder"/></returns>
         public global::Soenneker.Render.OpenApiClient.Sandboxes.Item.Runs.Item.WithOperationItemRequestBuilder this[string position]
         {

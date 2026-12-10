@@ -115,6 +115,10 @@ namespace Soenneker.Render.OpenApiClient.Models
         #pragma warning disable CS1591
         CreateSsoConnectionEvent,
         #pragma warning restore CS1591
+        [EnumMember(Value = "CreateSandboxCredentialEvent")]
+        #pragma warning disable CS1591
+        CreateSandboxCredentialEvent,
+        #pragma warning restore CS1591
         [EnumMember(Value = "CreateSavedSearchEvent")]
         #pragma warning disable CS1591
         CreateSavedSearchEvent,
@@ -178,6 +182,10 @@ namespace Soenneker.Render.OpenApiClient.Models
         [EnumMember(Value = "DeleteSSOConnectionEvent")]
         #pragma warning disable CS1591
         DeleteSsoConnectionEvent,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "DeleteSandboxCredentialEvent")]
+        #pragma warning disable CS1591
+        DeleteSandboxCredentialEvent,
         #pragma warning restore CS1591
         [EnumMember(Value = "DeleteSavedSearchEvent")]
         #pragma warning disable CS1591
@@ -263,6 +271,10 @@ namespace Soenneker.Render.OpenApiClient.Models
         #pragma warning disable CS1591
         RestoreDiskSnapshotEvent,
         #pragma warning restore CS1591
+        [EnumMember(Value = "RestoreSandboxCredentialEvent")]
+        #pragma warning disable CS1591
+        RestoreSandboxCredentialEvent,
+        #pragma warning restore CS1591
         [EnumMember(Value = "ResumePostgresEvent")]
         #pragma warning disable CS1591
         ResumePostgresEvent,
@@ -318,6 +330,10 @@ namespace Soenneker.Render.OpenApiClient.Models
         [EnumMember(Value = "UpdateSSOConnectionEvent")]
         #pragma warning disable CS1591
         UpdateSsoConnectionEvent,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "UpdateSandboxCredentialEvent")]
+        #pragma warning disable CS1591
+        UpdateSandboxCredentialEvent,
         #pragma warning restore CS1591
         [EnumMember(Value = "UpdateServiceBuildSourceEvent")]
         #pragma warning disable CS1591

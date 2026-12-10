@@ -45,7 +45,7 @@ namespace Soenneker.Render.OpenApiClient.Models
         /// <summary>The timestamp when the token expires, in ISO 8601 format. Start the authorized operation before this time.</summary>
         public DateTimeOffset? ExpiresAt { get => _explicitNullValueExpiresAt; set { _explicitNullValueExpiresAt = value; AdditionalData?.Remove("expiresAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expiresAt"); else _explicitNullProperties?.Remove("expiresAt"); } }
         private DateTimeOffset? _explicitNullValueExpiresAt = default!;
-        /// <summary>The HTTP method to use when sending the request to `uri`.</summary>
+        /// <summary>The HTTP method to use when sending the request to `uri`. A `session` is a WebSocket upgrade, so it is `GET`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Method { get => _explicitNullValueMethod; set { _explicitNullValueMethod = value; AdditionalData?.Remove("method"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("method"); else _explicitNullProperties?.Remove("method"); } }

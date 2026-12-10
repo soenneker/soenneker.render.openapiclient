@@ -15,6 +15,10 @@ namespace Soenneker.Render.OpenApiClient.Models
         #pragma warning disable CS1591
         Stream,
         #pragma warning restore CS1591
+        [EnumMember(Value = "session")]
+        #pragma warning disable CS1591
+        Session,
+        #pragma warning restore CS1591
         [EnumMember(Value = "upload")]
         #pragma warning disable CS1591
         Upload,

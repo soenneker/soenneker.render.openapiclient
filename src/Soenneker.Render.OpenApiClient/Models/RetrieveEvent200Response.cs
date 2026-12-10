@@ -34,12 +34,12 @@ namespace Soenneker.Render.OpenApiClient.Models
         /// <summary>The details property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Details { get => _explicitNullValueDetails; set { _explicitNullValueDetails = value; AdditionalData?.Remove("details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("details"); else _explicitNullProperties?.Remove("details"); } }
-        private UntypedNode? _explicitNullValueDetails = default!;
+        public global::Soenneker.Render.OpenApiClient.Models.RetrieveEvent200ResponseDetailsOneOf4? Details { get => _explicitNullValueDetails; set { _explicitNullValueDetails = value; AdditionalData?.Remove("details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("details"); else _explicitNullProperties?.Remove("details"); } }
+        private global::Soenneker.Render.OpenApiClient.Models.RetrieveEvent200ResponseDetailsOneOf4? _explicitNullValueDetails = default!;
 #nullable restore
 #else
-        public UntypedNode Details { get => _explicitNullValueDetails; set { _explicitNullValueDetails = value; AdditionalData?.Remove("details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("details"); else _explicitNullProperties?.Remove("details"); } }
-        private UntypedNode _explicitNullValueDetails = default!;
+        public global::Soenneker.Render.OpenApiClient.Models.RetrieveEvent200ResponseDetailsOneOf4 Details { get => _explicitNullValueDetails; set { _explicitNullValueDetails = value; AdditionalData?.Remove("details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("details"); else _explicitNullProperties?.Remove("details"); } }
+        private global::Soenneker.Render.OpenApiClient.Models.RetrieveEvent200ResponseDetailsOneOf4 _explicitNullValueDetails = default!;
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -92,7 +92,7 @@ namespace Soenneker.Render.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(5)
             {
-                { "details", n => { Details = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "details", n => { Details = n.GetObjectValue<global::Soenneker.Render.OpenApiClient.Models.RetrieveEvent200ResponseDetailsOneOf4>(global::Soenneker.Render.OpenApiClient.Models.RetrieveEvent200ResponseDetailsOneOf4.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "serviceId", n => { ServiceId = n.GetStringValue(); } },
                 { "timestamp", n => { Timestamp = n.GetDateTimeOffsetValue(); } },
@@ -106,7 +106,7 @@ namespace Soenneker.Render.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("details", Details);
+            writer.WriteObjectValue<global::Soenneker.Render.OpenApiClient.Models.RetrieveEvent200ResponseDetailsOneOf4>("details", Details);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("serviceId", ServiceId);
             writer.WriteDateTimeOffsetValue("timestamp", Timestamp);
