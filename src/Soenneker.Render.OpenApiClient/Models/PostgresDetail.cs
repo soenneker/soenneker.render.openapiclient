@@ -43,6 +43,8 @@ namespace Soenneker.Render.OpenApiClient.Models
             else if (parseNode.GetChildNode("ipAllowList") is { } nullNodeIpAllowList && nullNodeIpAllowList.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IpAllowList = null;
             if (parseNode.GetChildNode("maintenance") is null) { _explicitNullValueMaintenance = default!; _explicitNullProperties?.Remove("maintenance"); }
             else if (parseNode.GetChildNode("maintenance") is { } nullNodeMaintenance && nullNodeMaintenance.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Maintenance = null;
+            if (parseNode.GetChildNode("minorVersion") is null) { _explicitNullValueMinorVersion = default!; _explicitNullProperties?.Remove("minorVersion"); }
+            else if (parseNode.GetChildNode("minorVersion") is { } nullNodeMinorVersion && nullNodeMinorVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MinorVersion = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("owner") is null) { _explicitNullValueOwner = default!; _explicitNullProperties?.Remove("owner"); }
@@ -166,6 +168,16 @@ namespace Soenneker.Render.OpenApiClient.Models
         public string Maintenance { get => _explicitNullValueMaintenance; set { _explicitNullValueMaintenance = value; AdditionalData?.Remove("maintenance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("maintenance"); else _explicitNullProperties?.Remove("maintenance"); } }
         private string _explicitNullValueMaintenance = default!;
 #endif
+        /// <summary>The minorVersion property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MinorVersion { get => _explicitNullValueMinorVersion; set { _explicitNullValueMinorVersion = value; AdditionalData?.Remove("minorVersion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minorVersion"); else _explicitNullProperties?.Remove("minorVersion"); } }
+        private string? _explicitNullValueMinorVersion = default!;
+#nullable restore
+#else
+        public string MinorVersion { get => _explicitNullValueMinorVersion; set { _explicitNullValueMinorVersion = value; AdditionalData?.Remove("minorVersion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minorVersion"); else _explicitNullProperties?.Remove("minorVersion"); } }
+        private string _explicitNullValueMinorVersion = default!;
+#endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -268,7 +280,7 @@ namespace Soenneker.Render.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(26)
+            return new Dictionary<string, Action<IParseNode>>(27)
             {
                 { "connectionPool", n => { ConnectionPool = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
@@ -283,6 +295,7 @@ namespace Soenneker.Render.OpenApiClient.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "ipAllowList", n => { IpAllowList = n.GetCollectionOfObjectValues<global::Soenneker.Render.OpenApiClient.Models.CidrBlockAndDescription>(global::Soenneker.Render.OpenApiClient.Models.CidrBlockAndDescription.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "maintenance", n => { Maintenance = n.GetStringValue(); } },
+                { "minorVersion", n => { MinorVersion = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "owner", n => { Owner = n.GetObjectValue<global::Soenneker.Render.OpenApiClient.Models.Owner>(global::Soenneker.Render.OpenApiClient.Models.Owner.CreateFromDiscriminatorValue); } },
                 { "passwordEncryption", n => { PasswordEncryption = n.GetStringValue(); } },
@@ -318,6 +331,7 @@ namespace Soenneker.Render.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Render.OpenApiClient.Models.CidrBlockAndDescription>("ipAllowList", IpAllowList);
             writer.WriteStringValue("maintenance", Maintenance);
+            writer.WriteStringValue("minorVersion", MinorVersion);
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Soenneker.Render.OpenApiClient.Models.Owner>("owner", Owner);
             writer.WriteEnumValue<global::Soenneker.Render.OpenApiClient.Models.Plan>("plan", Plan);

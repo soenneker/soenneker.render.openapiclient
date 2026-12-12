@@ -21383,6 +21383,9 @@
           "version": {
             "$ref": "#/components/schemas/PostgresVersion"
           },
+          "minorVersion": {
+            "type": "string"
+          },
           "suspended": {
             "$ref": "#/components/schemas/PostgresSuspended"
           },
@@ -21508,6 +21511,9 @@
           },
           "version": {
             "$ref": "#/components/schemas/PostgresVersion"
+          },
+          "minorVersion": {
+            "type": "string"
           },
           "suspended": {
             "$ref": "#/components/schemas/PostgresDetailSuspended"
