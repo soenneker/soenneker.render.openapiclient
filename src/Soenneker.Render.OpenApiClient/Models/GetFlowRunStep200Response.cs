@@ -90,7 +90,7 @@ namespace Soenneker.Render.OpenApiClient.Models
         public UntypedNode Input { get => _explicitNullValueInput; set { _explicitNullValueInput = value; AdditionalData?.Remove("input"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input"); else _explicitNullProperties?.Remove("input"); } }
         private UntypedNode _explicitNullValueInput = default!;
 #endif
-        /// <summary>For inline steps, the function&apos;s name. For detached steps, the task&apos;s registered name. Omitted for sleep steps.</summary>
+        /// <summary>The function, task or signal channel the step refers to. Omitted for steps that have none, such as sleeps.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
@@ -129,7 +129,7 @@ namespace Soenneker.Render.OpenApiClient.Models
         public string StepKey { get => _explicitNullValueStepKey; set { _explicitNullValueStepKey = value; AdditionalData?.Remove("stepKey"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stepKey"); else _explicitNullProperties?.Remove("stepKey"); } }
         private string _explicitNullValueStepKey = default!;
 #endif
-        /// <summary>The kind of step. `inline` runs a function inside the flow&apos;s process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep.</summary>
+        /// <summary>The kind of step. `inline` runs a function inside the flow&apos;s process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. `signal` waits for a signal sent to the flow run.</summary>
         public global::Soenneker.Render.OpenApiClient.Models.GetFlowRunStep200ResponseType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.Render.OpenApiClient.Models.GetFlowRunStep200ResponseType? _explicitNullValueType = default!;
         /// <summary>For sleep steps, when the sleep ends.</summary>

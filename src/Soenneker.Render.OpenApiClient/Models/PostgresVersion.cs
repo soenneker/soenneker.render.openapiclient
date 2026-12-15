@@ -39,5 +39,9 @@ namespace Soenneker.Render.OpenApiClient.Models
         #pragma warning disable CS1591
         Value18,
         #pragma warning restore CS1591
+        [EnumMember(Value = "19")]
+        #pragma warning disable CS1591
+        Value19,
+        #pragma warning restore CS1591
     }
 }

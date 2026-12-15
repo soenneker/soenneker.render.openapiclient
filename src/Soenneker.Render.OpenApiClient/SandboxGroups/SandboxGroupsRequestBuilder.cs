@@ -85,7 +85,7 @@ namespace Soenneker.Render.OpenApiClient.SandboxGroups
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Create a sandbox group. The first group in a workspace becomes its default.
+        /// Create a sandbox group. The first group created outside an environment becomes the workspace&apos;s default.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Render.OpenApiClient.Models.CreateSandboxGroup201Response"/></returns>
         /// <param name="body">The sandbox group to create.</param>
@@ -145,7 +145,7 @@ namespace Soenneker.Render.OpenApiClient.SandboxGroups
             return requestInfo;
         }
         /// <summary>
-        /// Create a sandbox group. The first group in a workspace becomes its default.
+        /// Create a sandbox group. The first group created outside an environment becomes the workspace&apos;s default.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The sandbox group to create.</param>

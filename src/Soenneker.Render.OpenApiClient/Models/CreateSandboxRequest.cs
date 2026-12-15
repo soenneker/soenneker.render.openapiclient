@@ -24,6 +24,8 @@ namespace Soenneker.Render.OpenApiClient.Models
             else if (parseNode.GetChildNode("buildName") is { } nullNodeBuildName && nullNodeBuildName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BuildName = null;
             if (parseNode.GetChildNode("env") is null) { _explicitNullValueEnv = default!; _explicitNullProperties?.Remove("env"); }
             else if (parseNode.GetChildNode("env") is { } nullNodeEnv && nullNodeEnv.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Env = null;
+            if (parseNode.GetChildNode("exposedPorts") is null) { _explicitNullValueExposedPorts = default!; _explicitNullProperties?.Remove("exposedPorts"); }
+            else if (parseNode.GetChildNode("exposedPorts") is { } nullNodeExposedPorts && nullNodeExposedPorts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExposedPorts = null;
             if (parseNode.GetChildNode("idleTimeoutSeconds") is null) { _explicitNullValueIdleTimeoutSeconds = default!; _explicitNullProperties?.Remove("idleTimeoutSeconds"); }
             else if (parseNode.GetChildNode("idleTimeoutSeconds") is { } nullNodeIdleTimeoutSeconds && nullNodeIdleTimeoutSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IdleTimeoutSeconds = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
@@ -75,6 +77,16 @@ namespace Soenneker.Render.OpenApiClient.Models
 #else
         public global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestEnv Env { get => _explicitNullValueEnv; set { _explicitNullValueEnv = value; AdditionalData?.Remove("env"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("env"); else _explicitNullProperties?.Remove("env"); } }
         private global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestEnv _explicitNullValueEnv = default!;
+#endif
+        /// <summary>Ports exposed through public HTTP/WebSocket ingress, not arbitrary TCP forwarding. Each port may appear once, and at most 10 ports may be exposed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestExposedPortsItem>? ExposedPorts { get => _explicitNullValueExposedPorts; set { _explicitNullValueExposedPorts = value; AdditionalData?.Remove("exposedPorts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exposedPorts"); else _explicitNullProperties?.Remove("exposedPorts"); } }
+        private List<global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestExposedPortsItem>? _explicitNullValueExposedPorts = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestExposedPortsItem> ExposedPorts { get => _explicitNullValueExposedPorts; set { _explicitNullValueExposedPorts = value; AdditionalData?.Remove("exposedPorts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exposedPorts"); else _explicitNullProperties?.Remove("exposedPorts"); } }
+        private List<global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestExposedPortsItem> _explicitNullValueExposedPorts = default!;
 #endif
         /// <summary>The number of seconds of inactivity before Render suspends the sandbox. Use 0 to disable automatic idle suspension. Positive values must be between 60 and 86400. Defaults to 900, or to the source sandbox&apos;s idle timeout when creating a sandbox from a snapshot.</summary>
         public int? IdleTimeoutSeconds { get => _explicitNullValueIdleTimeoutSeconds; set { _explicitNullValueIdleTimeoutSeconds = value; AdditionalData?.Remove("idleTimeoutSeconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("idleTimeoutSeconds"); else _explicitNullProperties?.Remove("idleTimeoutSeconds"); } }
@@ -175,11 +187,12 @@ namespace Soenneker.Render.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "buildId", n => { BuildId = n.GetStringValue(); } },
                 { "buildName", n => { BuildName = n.GetStringValue(); } },
                 { "env", n => { Env = n.GetObjectValue<global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestEnv>(global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestEnv.CreateFromDiscriminatorValue); } },
+                { "exposedPorts", n => { ExposedPorts = n.GetCollectionOfObjectValues<global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestExposedPortsItem>(global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestExposedPortsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "idleTimeoutSeconds", n => { IdleTimeoutSeconds = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "networkPolicy", n => { NetworkPolicy = n.GetObjectValue<global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestNetworkPolicy>(global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestNetworkPolicy.CreateFromDiscriminatorValue); } },
@@ -201,6 +214,7 @@ namespace Soenneker.Render.OpenApiClient.Models
             writer.WriteStringValue("buildId", BuildId);
             writer.WriteStringValue("buildName", BuildName);
             writer.WriteObjectValue<global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestEnv>("env", Env);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestExposedPortsItem>("exposedPorts", ExposedPorts);
             writer.WriteIntValue("idleTimeoutSeconds", IdleTimeoutSeconds);
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Soenneker.Render.OpenApiClient.Models.CreateSandboxRequestNetworkPolicy>("networkPolicy", NetworkPolicy);

@@ -22,7 +22,7 @@ namespace Soenneker.Render.OpenApiClient.Metrics.Filters.PathNamespace
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PathRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/metrics/filters/path{?endTime*,startTime*}", pathParameters)
+        public PathRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/metrics/filters/path", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Render.OpenApiClient.Metrics.Filters.PathNamespace
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PathRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/metrics/filters/path{?endTime*,startTime*}", rawUrl)
+        public PathRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/metrics/filters/path", rawUrl)
         {
         }
         /// <summary>
@@ -41,14 +41,16 @@ namespace Soenneker.Render.OpenApiClient.Metrics.Filters.PathNamespace
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Render.OpenApiClient.Models.Error">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Render.OpenApiClient.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Render.OpenApiClient.Models.Error">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Render.OpenApiClient.Models.Error">When receiving a 500 status code</exception>
+        /// <exception cref="global::Soenneker.Render.OpenApiClient.Models.Error">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<string>?> GetAsync(Action<RequestConfiguration<global::Soenneker.Render.OpenApiClient.Metrics.Filters.PathNamespace.PathRequestBuilder.PathRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<string>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<string>> GetAsync(Action<RequestConfiguration<global::Soenneker.Render.OpenApiClient.Metrics.Filters.PathNamespace.PathRequestBuilder.PathRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<string>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -56,7 +58,9 @@ namespace Soenneker.Render.OpenApiClient.Metrics.Filters.PathNamespace
             {
                 { "400", global::Soenneker.Render.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Render.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+                { "429", global::Soenneker.Render.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Render.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+                { "503", global::Soenneker.Render.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
@@ -70,11 +74,11 @@ namespace Soenneker.Render.OpenApiClient.Metrics.Filters.PathNamespace
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Render.OpenApiClient.Metrics.Filters.PathNamespace.PathRequestBuilder.PathRequestBuilderGetQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Render.OpenApiClient.Metrics.Filters.PathNamespace.PathRequestBuilder.PathRequestBuilderGetQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -90,19 +94,6 @@ namespace Soenneker.Render.OpenApiClient.Metrics.Filters.PathNamespace
         public global::Soenneker.Render.OpenApiClient.Metrics.Filters.PathNamespace.PathRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Render.OpenApiClient.Metrics.Filters.PathNamespace.PathRequestBuilder(rawUrl, RequestAdapter);
-        }
-        /// <summary>
-        /// The path suggestions are based on the most recent 5000 log lines as filtered by the provided filters
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class PathRequestBuilderGetQueryParameters 
-        {
-            /// <summary>Epoch/Unix timestamp of end of time range to return. Defaults to `now()`.</summary>
-            [QueryParameter("endTime")]
-            public DateTimeOffset? EndTime { get; set; }
-            /// <summary>Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`.</summary>
-            [QueryParameter("startTime")]
-            public DateTimeOffset? StartTime { get; set; }
         }
     }
 }

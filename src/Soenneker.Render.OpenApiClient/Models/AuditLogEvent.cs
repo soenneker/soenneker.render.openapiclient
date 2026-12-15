@@ -79,6 +79,14 @@ namespace Soenneker.Render.OpenApiClient.Models
         #pragma warning disable CS1591
         CreateCronJobEvent,
         #pragma warning restore CS1591
+        [EnumMember(Value = "CreateCustomDomainEvent")]
+        #pragma warning disable CS1591
+        CreateCustomDomainEvent,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "CreateDedicatedStaticIPEvent")]
+        #pragma warning disable CS1591
+        CreateDedicatedStaticIpEvent,
+        #pragma warning restore CS1591
         [EnumMember(Value = "CreateEnvVarsEvent")]
         #pragma warning disable CS1591
         CreateEnvVarsEvent,
@@ -87,9 +95,17 @@ namespace Soenneker.Render.OpenApiClient.Models
         #pragma warning disable CS1591
         CreateEnvironmentEvent,
         #pragma warning restore CS1591
+        [EnumMember(Value = "CreateEphemeralShellEvent")]
+        #pragma warning disable CS1591
+        CreateEphemeralShellEvent,
+        #pragma warning restore CS1591
         [EnumMember(Value = "CreateOrgDomainEvent")]
         #pragma warning disable CS1591
         CreateOrgDomainEvent,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "CreateOrganizationEvent")]
+        #pragma warning disable CS1591
+        CreateOrganizationEvent,
         #pragma warning restore CS1591
         [EnumMember(Value = "CreateOtelIntegrationEvent")]
         #pragma warning disable CS1591
@@ -119,6 +135,10 @@ namespace Soenneker.Render.OpenApiClient.Models
         #pragma warning disable CS1591
         CreateSandboxCredentialEvent,
         #pragma warning restore CS1591
+        [EnumMember(Value = "CreateSandboxEvent")]
+        #pragma warning disable CS1591
+        CreateSandboxEvent,
+        #pragma warning restore CS1591
         [EnumMember(Value = "CreateSavedSearchEvent")]
         #pragma warning disable CS1591
         CreateSavedSearchEvent,
@@ -143,6 +163,14 @@ namespace Soenneker.Render.OpenApiClient.Models
         #pragma warning disable CS1591
         DeleteCronJobEvent,
         #pragma warning restore CS1591
+        [EnumMember(Value = "DeleteCustomDomainEvent")]
+        #pragma warning disable CS1591
+        DeleteCustomDomainEvent,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "DeleteDedicatedStaticIPEvent")]
+        #pragma warning disable CS1591
+        DeleteDedicatedStaticIpEvent,
+        #pragma warning restore CS1591
         [EnumMember(Value = "DeleteEnvGroupEvent")]
         #pragma warning disable CS1591
         DeleteEnvGroupEvent,
@@ -158,6 +186,10 @@ namespace Soenneker.Render.OpenApiClient.Models
         [EnumMember(Value = "DeleteOrgDomainEvent")]
         #pragma warning disable CS1591
         DeleteOrgDomainEvent,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "DeleteOrganizationEvent")]
+        #pragma warning disable CS1591
+        DeleteOrganizationEvent,
         #pragma warning restore CS1591
         [EnumMember(Value = "DeleteOtelIntegrationEvent")]
         #pragma warning disable CS1591
@@ -255,9 +287,17 @@ namespace Soenneker.Render.OpenApiClient.Models
         #pragma warning disable CS1591
         MoveEnvironmentResourceEvent,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ProvisionOrganizationAPIToken")]
+        #pragma warning disable CS1591
+        ProvisionOrganizationApiToken,
+        #pragma warning restore CS1591
         [EnumMember(Value = "ProvisionOrganizationSCIMToken")]
         #pragma warning disable CS1591
         ProvisionOrganizationScimToken,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ReleaseClaimedCustomDomainsEvent")]
+        #pragma warning disable CS1591
+        ReleaseClaimedCustomDomainsEvent,
         #pragma warning restore CS1591
         [EnumMember(Value = "RemoveOrgMemberEvent")]
         #pragma warning disable CS1591
@@ -282,6 +322,10 @@ namespace Soenneker.Render.OpenApiClient.Models
         [EnumMember(Value = "ResumeServiceEvent")]
         #pragma warning disable CS1591
         ResumeServiceEvent,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "RevokeOrganizationAPIToken")]
+        #pragma warning disable CS1591
+        RevokeOrganizationApiToken,
         #pragma warning restore CS1591
         [EnumMember(Value = "RevokeOrganizationSCIMToken")]
         #pragma warning disable CS1591
@@ -311,9 +355,25 @@ namespace Soenneker.Render.OpenApiClient.Models
         #pragma warning disable CS1591
         UnlinkBuildSourceEnvGroupEvent,
         #pragma warning restore CS1591
+        [EnumMember(Value = "UpdateAutoDeployEvent")]
+        #pragma warning disable CS1591
+        UpdateAutoDeployEvent,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "UpdateAutoDeployTriggerEvent")]
+        #pragma warning disable CS1591
+        UpdateAutoDeployTriggerEvent,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "UpdateDedicatedStaticIPEvent")]
+        #pragma warning disable CS1591
+        UpdateDedicatedStaticIpEvent,
+        #pragma warning restore CS1591
         [EnumMember(Value = "UpdateEnvVarsEvent")]
         #pragma warning disable CS1591
         UpdateEnvVarsEvent,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "UpdateEnvironmentIsolatedEvent")]
+        #pragma warning disable CS1591
+        UpdateEnvironmentIsolatedEvent,
         #pragma warning restore CS1591
         [EnumMember(Value = "UpdateIPAllowListEvent")]
         #pragma warning disable CS1591

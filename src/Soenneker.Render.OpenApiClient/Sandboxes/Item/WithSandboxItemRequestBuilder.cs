@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Render.OpenApiClient.Models;
 using Soenneker.Render.OpenApiClient.Sandboxes.Item.Execs;
 using Soenneker.Render.OpenApiClient.Sandboxes.Item.Files;
+using Soenneker.Render.OpenApiClient.Sandboxes.Item.Ports;
 using Soenneker.Render.OpenApiClient.Sandboxes.Item.Runs;
 using Soenneker.Render.OpenApiClient.Sandboxes.Item.Snapshots;
 using Soenneker.Render.OpenApiClient.Sandboxes.Item.Suspend;
@@ -33,6 +34,11 @@ namespace Soenneker.Render.OpenApiClient.Sandboxes.Item
         {
             get => new global::Soenneker.Render.OpenApiClient.Sandboxes.Item.Files.FilesRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The ports property</summary>
+        public global::Soenneker.Render.OpenApiClient.Sandboxes.Item.Ports.PortsRequestBuilder Ports
+        {
+            get => new global::Soenneker.Render.OpenApiClient.Sandboxes.Item.Ports.PortsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The runs property</summary>
         public global::Soenneker.Render.OpenApiClient.Sandboxes.Item.Runs.RunsRequestBuilder Runs
         {
@@ -58,7 +64,7 @@ namespace Soenneker.Render.OpenApiClient.Sandboxes.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithSandboxItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sandboxes/{sandboxId}{?ownerId*}", pathParameters)
+        public WithSandboxItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sandboxes/{sandboxId}", pathParameters)
         {
         }
         /// <summary>
@@ -66,7 +72,7 @@ namespace Soenneker.Render.OpenApiClient.Sandboxes.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithSandboxItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sandboxes/{sandboxId}{?ownerId*}", rawUrl)
+        public WithSandboxItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sandboxes/{sandboxId}", rawUrl)
         {
         }
         /// <summary>
@@ -83,11 +89,11 @@ namespace Soenneker.Render.OpenApiClient.Sandboxes.Item
         /// <exception cref="global::Soenneker.Render.OpenApiClient.Models.Error">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Render.OpenApiClient.Models.RetrieveSandbox200Response?> GetAsync(Action<RequestConfiguration<global::Soenneker.Render.OpenApiClient.Sandboxes.Item.WithSandboxItemRequestBuilder.WithSandboxItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Render.OpenApiClient.Models.RetrieveSandbox200Response?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Render.OpenApiClient.Models.RetrieveSandbox200Response> GetAsync(Action<RequestConfiguration<global::Soenneker.Render.OpenApiClient.Sandboxes.Item.WithSandboxItemRequestBuilder.WithSandboxItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Render.OpenApiClient.Models.RetrieveSandbox200Response> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -111,11 +117,11 @@ namespace Soenneker.Render.OpenApiClient.Sandboxes.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Render.OpenApiClient.Sandboxes.Item.WithSandboxItemRequestBuilder.WithSandboxItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Render.OpenApiClient.Sandboxes.Item.WithSandboxItemRequestBuilder.WithSandboxItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -131,23 +137,6 @@ namespace Soenneker.Render.OpenApiClient.Sandboxes.Item
         public global::Soenneker.Render.OpenApiClient.Sandboxes.Item.WithSandboxItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Render.OpenApiClient.Sandboxes.Item.WithSandboxItemRequestBuilder(rawUrl, RequestAdapter);
-        }
-        /// <summary>
-        /// Retrieve the sandbox with the provided ID.
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithSandboxItemRequestBuilderGetQueryParameters 
-        {
-            /// <summary>The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox&apos;s workspace. If omitted, Render determines the workspace from the sandbox ID.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            [QueryParameter("ownerId")]
-            public string? OwnerId { get; set; }
-#nullable restore
-#else
-            [QueryParameter("ownerId")]
-            public string OwnerId { get; set; }
-#endif
         }
     }
 }

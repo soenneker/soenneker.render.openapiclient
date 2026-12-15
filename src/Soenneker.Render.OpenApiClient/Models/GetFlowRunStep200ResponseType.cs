@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Render.OpenApiClient.Models
 {
-    /// <summary>The kind of step. `inline` runs a function inside the flow&apos;s process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep.</summary>
+    /// <summary>The kind of step. `inline` runs a function inside the flow&apos;s process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. `signal` waits for a signal sent to the flow run.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GetFlowRunStep200ResponseType
     {
@@ -18,6 +18,10 @@ namespace Soenneker.Render.OpenApiClient.Models
         [EnumMember(Value = "sleep")]
         #pragma warning disable CS1591
         Sleep,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "signal")]
+        #pragma warning disable CS1591
+        Signal,
         #pragma warning restore CS1591
     }
 }

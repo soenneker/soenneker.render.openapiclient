@@ -19,6 +19,8 @@ namespace Soenneker.Render.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("deploys") is null) { _explicitNullValueDeploys = default!; _explicitNullProperties?.Remove("deploys"); }
             else if (parseNode.GetChildNode("deploys") is { } nullNodeDeploys && nullNodeDeploys.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Deploys = null;
+            if (parseNode.GetChildNode("queuedServices") is null) { _explicitNullValueQueuedServices = default!; _explicitNullProperties?.Remove("queuedServices"); }
+            else if (parseNode.GetChildNode("queuedServices") is { } nullNodeQueuedServices && nullNodeQueuedServices.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) QueuedServices = null;
             if (parseNode.GetChildNode("skippedServices") is null) { _explicitNullValueSkippedServices = default!; _explicitNullProperties?.Remove("skippedServices"); }
             else if (parseNode.GetChildNode("skippedServices") is { } nullNodeSkippedServices && nullNodeSkippedServices.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkippedServices = null;
         }
@@ -34,6 +36,16 @@ namespace Soenneker.Render.OpenApiClient.Models
 #else
         public List<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseDeploysItem> Deploys { get => _explicitNullValueDeploys; set { _explicitNullValueDeploys = value; AdditionalData?.Remove("deploys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deploys"); else _explicitNullProperties?.Remove("deploys"); } }
         private List<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseDeploysItem> _explicitNullValueDeploys = default!;
+#endif
+        /// <summary>Services in `deploy.serviceScope` whose deploy waits in the service&apos;s queue behind a deploy in progress, because the workspace&apos;s overlapping deploy policy is Wait. The queued deploy starts when the one in progress ends.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseQueuedServicesItem>? QueuedServices { get => _explicitNullValueQueuedServices; set { _explicitNullValueQueuedServices = value; AdditionalData?.Remove("queuedServices"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queuedServices"); else _explicitNullProperties?.Remove("queuedServices"); } }
+        private List<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseQueuedServicesItem>? _explicitNullValueQueuedServices = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseQueuedServicesItem> QueuedServices { get => _explicitNullValueQueuedServices; set { _explicitNullValueQueuedServices = value; AdditionalData?.Remove("queuedServices"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queuedServices"); else _explicitNullProperties?.Remove("queuedServices"); } }
+        private List<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseQueuedServicesItem> _explicitNullValueQueuedServices = default!;
 #endif
         /// <summary>Services in `deploy.serviceScope` that did not get a deploy, with the reason for each. The build still runs for the other services. For `autodeploy_only`, suspended services are not listed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -71,6 +83,7 @@ namespace Soenneker.Render.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "deploys", n => { Deploys = n.GetCollectionOfObjectValues<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseDeploysItem>(global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseDeploysItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "queuedServices", n => { QueuedServices = n.GetCollectionOfObjectValues<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseQueuedServicesItem>(global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseQueuedServicesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "skippedServices", n => { SkippedServices = n.GetCollectionOfObjectValues<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseSkippedServicesItem>(global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseSkippedServicesItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -82,6 +95,7 @@ namespace Soenneker.Render.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseDeploysItem>("deploys", Deploys);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseQueuedServicesItem>("queuedServices", QueuedServices);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuild201ResponseSkippedServicesItem>("skippedServices", SkippedServices);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

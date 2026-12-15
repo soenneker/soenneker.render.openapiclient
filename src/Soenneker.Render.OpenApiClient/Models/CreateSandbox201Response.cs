@@ -19,6 +19,8 @@ namespace Soenneker.Render.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("createdAt") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("createdAt"); }
             else if (parseNode.GetChildNode("createdAt") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
+            if (parseNode.GetChildNode("exposedPorts") is null) { _explicitNullValueExposedPorts = default!; _explicitNullProperties?.Remove("exposedPorts"); }
+            else if (parseNode.GetChildNode("exposedPorts") is { } nullNodeExposedPorts && nullNodeExposedPorts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExposedPorts = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("idleTimeoutSeconds") is null) { _explicitNullValueIdleTimeoutSeconds = default!; _explicitNullProperties?.Remove("idleTimeoutSeconds"); }
@@ -46,6 +48,16 @@ namespace Soenneker.Render.OpenApiClient.Models
         /// <summary>The timestamp when the sandbox was created, in ISO 8601 format.</summary>
         public DateTimeOffset? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("createdAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("createdAt"); else _explicitNullProperties?.Remove("createdAt"); } }
         private DateTimeOffset? _explicitNullValueCreatedAt = default!;
+        /// <summary>The exposed ports and their URLs, present when the workspace can use sandbox ingress.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExposedPorts { get => _explicitNullValueExposedPorts; set { _explicitNullValueExposedPorts = value; AdditionalData?.Remove("exposedPorts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exposedPorts"); else _explicitNullProperties?.Remove("exposedPorts"); } }
+        private string? _explicitNullValueExposedPorts = default!;
+#nullable restore
+#else
+        public string ExposedPorts { get => _explicitNullValueExposedPorts; set { _explicitNullValueExposedPorts = value; AdditionalData?.Remove("exposedPorts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exposedPorts"); else _explicitNullProperties?.Remove("exposedPorts"); } }
+        private string _explicitNullValueExposedPorts = default!;
+#endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -148,9 +160,10 @@ namespace Soenneker.Render.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
+                { "exposedPorts", n => { ExposedPorts = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "idleTimeoutSeconds", n => { IdleTimeoutSeconds = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -171,6 +184,7 @@ namespace Soenneker.Render.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
+            writer.WriteStringValue("exposedPorts", ExposedPorts);
             writer.WriteStringValue("id", Id);
             writer.WriteIntValue("idleTimeoutSeconds", IdleTimeoutSeconds);
             writer.WriteStringValue("name", Name);

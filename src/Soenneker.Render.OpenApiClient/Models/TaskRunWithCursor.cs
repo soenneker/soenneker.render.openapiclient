@@ -38,12 +38,12 @@ namespace Soenneker.Render.OpenApiClient.Models
         /// <summary>The taskRun property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? TaskRun { get => _explicitNullValueTaskRun; set { _explicitNullValueTaskRun = value; AdditionalData?.Remove("taskRun"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taskRun"); else _explicitNullProperties?.Remove("taskRun"); } }
-        private string? _explicitNullValueTaskRun = default!;
+        public global::Soenneker.Render.OpenApiClient.Models.TaskRunWithCursorTaskRun? TaskRun { get => _explicitNullValueTaskRun; set { _explicitNullValueTaskRun = value; AdditionalData?.Remove("taskRun"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taskRun"); else _explicitNullProperties?.Remove("taskRun"); } }
+        private global::Soenneker.Render.OpenApiClient.Models.TaskRunWithCursorTaskRun? _explicitNullValueTaskRun = default!;
 #nullable restore
 #else
-        public string TaskRun { get => _explicitNullValueTaskRun; set { _explicitNullValueTaskRun = value; AdditionalData?.Remove("taskRun"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taskRun"); else _explicitNullProperties?.Remove("taskRun"); } }
-        private string _explicitNullValueTaskRun = default!;
+        public global::Soenneker.Render.OpenApiClient.Models.TaskRunWithCursorTaskRun TaskRun { get => _explicitNullValueTaskRun; set { _explicitNullValueTaskRun = value; AdditionalData?.Remove("taskRun"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taskRun"); else _explicitNullProperties?.Remove("taskRun"); } }
+        private global::Soenneker.Render.OpenApiClient.Models.TaskRunWithCursorTaskRun _explicitNullValueTaskRun = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Render.OpenApiClient.Models.TaskRunWithCursor"/> and sets the default values.
@@ -71,7 +71,7 @@ namespace Soenneker.Render.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "cursor", n => { Cursor = n.GetStringValue(); } },
-                { "taskRun", n => { TaskRun = n.GetStringValue(); } },
+                { "taskRun", n => { TaskRun = n.GetObjectValue<global::Soenneker.Render.OpenApiClient.Models.TaskRunWithCursorTaskRun>(global::Soenneker.Render.OpenApiClient.Models.TaskRunWithCursorTaskRun.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -82,7 +82,7 @@ namespace Soenneker.Render.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("cursor", Cursor);
-            writer.WriteStringValue("taskRun", TaskRun);
+            writer.WriteObjectValue<global::Soenneker.Render.OpenApiClient.Models.TaskRunWithCursorTaskRun>("taskRun", TaskRun);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

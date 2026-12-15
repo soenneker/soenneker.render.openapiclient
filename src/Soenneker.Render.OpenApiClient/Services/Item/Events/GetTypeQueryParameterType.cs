@@ -76,6 +76,18 @@ namespace Soenneker.Render.OpenApiClient.Services.Item.Events
         #pragma warning disable CS1591
         DiskSnapshotRestored,
         #pragma warning restore CS1591
+        [EnumMember(Value = "edge_cache_disabled")]
+        #pragma warning disable CS1591
+        EdgeCacheDisabled,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "edge_cache_enabled")]
+        #pragma warning disable CS1591
+        EdgeCacheEnabled,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "edge_cache_purged")]
+        #pragma warning disable CS1591
+        EdgeCachePurged,
+        #pragma warning restore CS1591
         [EnumMember(Value = "service_disk_usage_high")]
         #pragma warning disable CS1591
         ServiceDiskUsageHigh,
