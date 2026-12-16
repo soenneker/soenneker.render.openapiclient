@@ -21307,7 +21307,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CidrBlockAndDescription"
-            }
+            },
+            "description": "IP allow list for this environment. Available to Enterprise and Scale workspaces."
           }
         }
       },
@@ -21335,7 +21336,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CidrBlockAndDescription"
-            }
+            },
+            "description": "IP allow list for this environment. Available to Enterprise and Scale workspaces."
           }
         }
       },
@@ -21371,7 +21373,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CidrBlockAndDescription"
-            }
+            },
+            "description": "IP allow list for this environment. Available to Enterprise and Scale workspaces."
           }
         }
       },
