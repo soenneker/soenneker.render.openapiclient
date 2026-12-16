@@ -115,7 +115,7 @@ namespace Soenneker.Render.OpenApiClient.Environments.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Render.OpenApiClient.Models.EnvironmentObject>(requestInfo, global::Soenneker.Render.OpenApiClient.Models.EnvironmentObject.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the details of the environment with the provided ID.
+        /// Update the details of the environment with the provided ID.Enabling environment protection or network isolation requires Pro or higher (Professional or higher on legacy pricing).Requests that fail this plan check return `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Render.OpenApiClient.Models.EnvironmentObject"/></returns>
         /// <param name="body">The request body</param>
@@ -192,7 +192,7 @@ namespace Soenneker.Render.OpenApiClient.Environments.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update the details of the environment with the provided ID.
+        /// Update the details of the environment with the provided ID.Enabling environment protection or network isolation requires Pro or higher (Professional or higher on legacy pricing).Requests that fail this plan check return `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

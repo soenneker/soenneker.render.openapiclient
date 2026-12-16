@@ -10643,7 +10643,7 @@
           "Projects \u0026 Environments"
         ],
         "summary": "Update environment",
-        "description": "Update the details of the environment with the provided ID.",
+        "description": "Update the details of the environment with the provided ID.\n\nEnabling environment protection or network isolation requires Pro or higher (Professional or higher on legacy pricing).\nRequests that fail this plan check return \u0060403\u0060.\n",
         "operationId": "UpdateEnvironment",
         "parameters": [
           {
@@ -12231,7 +12231,7 @@
           "Build Sources"
         ],
         "summary": "Trigger a build",
-        "description": "Start a new build of the build source at the current HEAD of its\nbranch, even if an up-to-date build already exists.\n\nBy default, all services linked to the build source with autodeploy enabled\nwill be deployed. Use \u0060deploy.serviceScope\u0060 to override this and choose specific\nlinked services.\n\nUpdating a build source or its build-time environment (env vars,\nsecret files, env groups) with the REST API does not build it. Call\nthis endpoint after those changes to build them.\n\nOnly \u0060git\u0060 build sources can be built.\n",
+        "description": "Start a new build of the build source, even if an up-to-date build\nalready exists. Builds at the current HEAD of the build source\u0027s branch\nunless \u0060commitId\u0060 is specified.\n\nBy default, all services linked to the build source with autodeploy enabled\nwill be deployed. Use \u0060deploy.serviceScope\u0060 to override this and choose specific\nlinked services.\n\nUpdating a build source or its build-time environment (env vars,\nsecret files, env groups) with the REST API does not build it. Call\nthis endpoint after those changes to build them.\n\nOnly \u0060git\u0060 build sources can be built.\n",
         "operationId": "TriggerBuildSourceBuild",
         "parameters": [
           {
@@ -23867,6 +23867,10 @@
           "clearCache": {
             "$ref": "#/components/schemas/TriggerBuildSourceBuildRequestClearCache"
           },
+          "commitId": {
+            "type": "string",
+            "description": "The SHA (or Git ref) of a specific commit in the build source\u0027s\nrepository to build. Defaults to the latest commit on the build\nsource\u0027s branch.\n\nRequires \u0060deploy.serviceScope\u0060 to be \u0060none\u0060 or \u0060custom\u0060.\n\nIf \u0060commitId\u0060 is not the current \u0060HEAD\u0060 of the build source\u0027s\nbranch, autodeploy is turned off for each service that receives\na deploy from this build.\n"
+          },
           "deploy": {
             "$ref": "#/components/schemas/TriggerBuildSourceBuildRequestDeploy"
           }
@@ -32910,7 +32914,11 @@
         "sandbox_ingress_not_found",
         "port_not_exposed",
         "port_limit_exceeded",
-        "port_routing_unavailable"
+        "port_routing_unavailable",
+        "logical_replication_unavailable",
+        "replication_slot_limit_reached",
+        "logical_replication_operation_in_progress",
+        "maintenance_in_progress"
       ],
       "type": "string",
       "description": "The machine-readable codes that can appear in the error object\u0027s \u0022code\u0022 field. The field is a plain string so new codes are not breaking changes; this vocabulary exists so generated clients get typed constants. OpenAPI cannot deprecate individual enum values, so deprecation notes live in x-enum-descriptions.",
@@ -32956,7 +32964,11 @@
         "ErrorCodeSandboxIngressNotFound",
         "ErrorCodePortNotExposed",
         "ErrorCodePortLimitExceeded",
-        "ErrorCodePortRoutingUnavailable"
+        "ErrorCodePortRoutingUnavailable",
+        "ErrorCodeLogicalReplicationUnavailable",
+        "ErrorCodeReplicationSlotLimitReached",
+        "ErrorCodeLogicalReplicationOperationInProgress",
+        "ErrorCodeMaintenanceInProgress"
       ],
       "x-enum-descriptions": [
         "The scoped API token does not satisfy the endpoint\u0027s minimum scope requirements.",
@@ -33000,7 +33012,11 @@
         "A sandbox port request named a sandbox that is missing, terminated, or unavailable to the caller, or whose workspace can\u0027t use sandbox ingress.",
         "A sandbox port lookup named a port that is not exposed.",
         "A sandbox port request would expose more ports than the limit; the response includes limit and usage.",
-        "A sandbox port change could not be applied or confirmed; the request can be retried."
+        "A sandbox port change could not be applied or confirmed; the request can be retried.",
+        "A logical replication request for a Postgres database that can\u0027t use logical replication; the message lists the reasons.",
+        "A replication slot create on a Postgres database that already has as many slots as its plan allows.",
+        "A logical replication change requested while a different one is running on the same Postgres database.",
+        "A change refused because a maintenance is running on the resource; retry after it finishes."
       ],
       "x-ms-enum": {
         "name": "ErrorCode",
@@ -33173,6 +33189,22 @@
           {
             "value": "port_routing_unavailable",
             "name": "PortRoutingUnavailable"
+          },
+          {
+            "value": "logical_replication_unavailable",
+            "name": "LogicalReplicationUnavailable"
+          },
+          {
+            "value": "replication_slot_limit_reached",
+            "name": "ReplicationSlotLimitReached"
+          },
+          {
+            "value": "logical_replication_operation_in_progress",
+            "name": "LogicalReplicationOperationInProgress"
+          },
+          {
+            "value": "maintenance_in_progress",
+            "name": "MaintenanceInProgress"
           }
         ]
       }

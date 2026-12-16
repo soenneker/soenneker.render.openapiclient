@@ -19,6 +19,8 @@ namespace Soenneker.Render.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("clearCache") is null) { _explicitNullValueClearCache = default!; _explicitNullProperties?.Remove("clearCache"); }
             else if (parseNode.GetChildNode("clearCache") is { } nullNodeClearCache && nullNodeClearCache.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClearCache = null;
+            if (parseNode.GetChildNode("commitId") is null) { _explicitNullValueCommitId = default!; _explicitNullProperties?.Remove("commitId"); }
+            else if (parseNode.GetChildNode("commitId") is { } nullNodeCommitId && nullNodeCommitId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CommitId = null;
             if (parseNode.GetChildNode("deploy") is null) { _explicitNullValueDeploy = default!; _explicitNullProperties?.Remove("deploy"); }
             else if (parseNode.GetChildNode("deploy") is { } nullNodeDeploy && nullNodeDeploy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Deploy = null;
         }
@@ -28,6 +30,16 @@ namespace Soenneker.Render.OpenApiClient.Models
         /// <summary>If `clear`, Render clears the build source&apos;s build cache before building. This can be useful if you&apos;re experiencing issues with your build.</summary>
         public global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuildRequestClearCache? ClearCache { get => _explicitNullValueClearCache; set { _explicitNullValueClearCache = value; AdditionalData?.Remove("clearCache"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("clearCache"); else _explicitNullProperties?.Remove("clearCache"); } }
         private global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuildRequestClearCache? _explicitNullValueClearCache = default!;
+        /// <summary>The SHA (or Git ref) of a specific commit in the build source&apos;srepository to build. Defaults to the latest commit on the buildsource&apos;s branch.Requires `deploy.serviceScope` to be `none` or `custom`.If `commitId` is not the current `HEAD` of the build source&apos;sbranch, autodeploy is turned off for each service that receivesa deploy from this build.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CommitId { get => _explicitNullValueCommitId; set { _explicitNullValueCommitId = value; AdditionalData?.Remove("commitId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commitId"); else _explicitNullProperties?.Remove("commitId"); } }
+        private string? _explicitNullValueCommitId = default!;
+#nullable restore
+#else
+        public string CommitId { get => _explicitNullValueCommitId; set { _explicitNullValueCommitId = value; AdditionalData?.Remove("commitId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commitId"); else _explicitNullProperties?.Remove("commitId"); } }
+        private string _explicitNullValueCommitId = default!;
+#endif
         /// <summary>The deploy property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -64,6 +76,7 @@ namespace Soenneker.Render.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "clearCache", n => { var parsed = n.GetEnumValue<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuildRequestClearCache>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueClearCache = default; _explicitNullProperties?.Remove("clearCache"); AdditionalData["clearCache"] = unknown; } else { ClearCache = parsed; AdditionalData.Remove("clearCache"); } } },
+                { "commitId", n => { CommitId = n.GetStringValue(); } },
                 { "deploy", n => { Deploy = n.GetObjectValue<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuildRequestDeploy>(global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuildRequestDeploy.CreateFromDiscriminatorValue); } },
             };
         }
@@ -75,6 +88,7 @@ namespace Soenneker.Render.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuildRequestClearCache>("clearCache", ClearCache);
+            writer.WriteStringValue("commitId", CommitId);
             writer.WriteObjectValue<global::Soenneker.Render.OpenApiClient.Models.TriggerBuildSourceBuildRequestDeploy>("deploy", Deploy);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
