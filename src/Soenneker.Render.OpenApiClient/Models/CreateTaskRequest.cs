@@ -37,15 +37,15 @@ namespace Soenneker.Render.OpenApiClient.Models
         public string IdempotencyKey { get => _explicitNullValueIdempotencyKey; set { _explicitNullValueIdempotencyKey = value; AdditionalData?.Remove("idempotencyKey"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("idempotencyKey"); else _explicitNullProperties?.Remove("idempotencyKey"); } }
         private string _explicitNullValueIdempotencyKey = default!;
 #endif
-        /// <summary>Input data for a task. Can be either an array (for positional arguments) or an object (for named parameters).</summary>
+        /// <summary>The input property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Render.OpenApiClient.Models.CreateTaskRequestInput? Input { get => _explicitNullValueInput; set { _explicitNullValueInput = value; AdditionalData?.Remove("input"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input"); else _explicitNullProperties?.Remove("input"); } }
-        private global::Soenneker.Render.OpenApiClient.Models.CreateTaskRequestInput? _explicitNullValueInput = default!;
+        public string? Input { get => _explicitNullValueInput; set { _explicitNullValueInput = value; AdditionalData?.Remove("input"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input"); else _explicitNullProperties?.Remove("input"); } }
+        private string? _explicitNullValueInput = default!;
 #nullable restore
 #else
-        public global::Soenneker.Render.OpenApiClient.Models.CreateTaskRequestInput Input { get => _explicitNullValueInput; set { _explicitNullValueInput = value; AdditionalData?.Remove("input"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input"); else _explicitNullProperties?.Remove("input"); } }
-        private global::Soenneker.Render.OpenApiClient.Models.CreateTaskRequestInput _explicitNullValueInput = default!;
+        public string Input { get => _explicitNullValueInput; set { _explicitNullValueInput = value; AdditionalData?.Remove("input"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input"); else _explicitNullProperties?.Remove("input"); } }
+        private string _explicitNullValueInput = default!;
 #endif
         /// <summary>A task slug in the format workflow-slug/task-name. An optional version can be appended (workflow-slug/task-name:version). If no version is provided, the latest version is used. Cannot be blank.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -83,7 +83,7 @@ namespace Soenneker.Render.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "idempotencyKey", n => { IdempotencyKey = n.GetStringValue(); } },
-                { "input", n => { Input = n.GetObjectValue<global::Soenneker.Render.OpenApiClient.Models.CreateTaskRequestInput>(global::Soenneker.Render.OpenApiClient.Models.CreateTaskRequestInput.CreateFromDiscriminatorValue); } },
+                { "input", n => { Input = n.GetStringValue(); } },
                 { "task", n => { Task = n.GetStringValue(); } },
             };
         }
@@ -95,7 +95,7 @@ namespace Soenneker.Render.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("idempotencyKey", IdempotencyKey);
-            writer.WriteObjectValue<global::Soenneker.Render.OpenApiClient.Models.CreateTaskRequestInput>("input", Input);
+            writer.WriteStringValue("input", Input);
             writer.WriteStringValue("task", Task);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

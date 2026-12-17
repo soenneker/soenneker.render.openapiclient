@@ -16950,7 +16950,7 @@
           "Sandboxes"
         ],
         "summary": "Create sandbox build",
-        "description": "Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is \u0060succeeded\u0060 or \u0060failed\u0060. After it succeeds, provide its ID as \u0060buildId\u0060 when creating a sandbox.\n\nIf the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build.\n",
+        "description": "Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is \u0060succeeded\u0060 or \u0060failed\u0060. After it succeeds, provide its ID as \u0060buildId\u0060 when creating a sandbox.\n\nRender preserves the source image\u0027s package repository configuration. If sandboxes created from a custom Debian or Ubuntu image will run \u0060apt-get\u0060 under an \u0060allow-list\u0060 network policy (which permits only HTTPS egress), configure \u0060https://\u0060 apt sources in the source image.\n\nIf the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build.\n",
         "operationId": "CreateSandboxBuild",
         "parameters": [
           {
@@ -24266,7 +24266,7 @@
             "example": "my-workflow-slug/my-task, my-workflow-slug/my-task:SHA123"
           },
           "input": {
-            "$ref": "#/components/schemas/CreateTaskRequestInput"
+            "type": "string"
           },
           "idempotencyKey": {
             "maxLength": 255,
@@ -26244,19 +26244,6 @@
           },
           {
             "$ref": "#/components/schemas/RetrieveEvent200ResponseDetailsOneOf4"
-          }
-        ]
-      },
-      "CreateTaskRequestInput": {
-        "description": "Input data for a task. Can be either an array (for positional arguments) or an object (for named parameters).",
-        "anyOf": [
-          {
-            "type": "array",
-            "items": {},
-            "description": "Positional arguments passed to the task function"
-          },
-          {
-            "$ref": "#/components/schemas/CreateTaskRequestInputAnyOf2"
           }
         ]
       },
@@ -31754,11 +31741,6 @@
           ]
         }
       },
-      "CreateTaskRequestInputAnyOf2": {
-        "type": "object",
-        "additionalProperties": {},
-        "description": "Named parameters passed to the task function as keyword arguments"
-      },
       "StartFlowRunRequestInputAnyOf2": {
         "type": "object",
         "additionalProperties": {},
@@ -32847,6 +32829,21 @@
         "$ref": "#/components/schemas/DeployWithCursor"
       }
     },
+    "ScheduleWithCursor": {
+      "required": [
+        "schedule",
+        "cursor"
+      ],
+      "type": "object",
+      "properties": {
+        "schedule": {
+          "$ref": "#/components/schemas/ScheduleWithCursorSchedule"
+        },
+        "cursor": {
+          "type": "string"
+        }
+      }
+    },
     "MaxShutdownDelaySeconds": {
       "maximum": 300,
       "minimum": 1,
@@ -33234,6 +33231,19 @@
         "type": "string"
       }
     },
+    "ScheduleWithCursorScheduleInput": {
+      "description": "Input data for a task. Can be either an array (for positional arguments) or an object (for named parameters).",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {},
+          "description": "Positional arguments passed to the task function"
+        },
+        {
+          "$ref": "#/components/schemas/ScheduleWithCursorScheduleInputAnyOf2"
+        }
+      ]
+    },
     "EnvGroupAllOf2": {
       "type": "object",
       "properties": {
@@ -33263,6 +33273,71 @@
         "service": "srv-123456789",
         "field": "env_vars"
       }
+    },
+    "ScheduleWithCursorSchedule": {
+      "required": [
+        "id",
+        "workflowId",
+        "taskName",
+        "name",
+        "cronExpression",
+        "input",
+        "createdAt",
+        "updatedAt"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "sch-d0hp8fs9c44c73a6f1qg"
+        },
+        "workflowId": {
+          "type": "string",
+          "example": "wfl-d0hp8fs9c44c73a6f1qg"
+        },
+        "taskName": {
+          "type": "string",
+          "example": "nightly-ingest"
+        },
+        "name": {
+          "type": "string",
+          "example": "Nightly ingest"
+        },
+        "description": {
+          "type": "string"
+        },
+        "cronExpression": {
+          "type": "string",
+          "description": "A standard five-field cron expression: minute, hour, day of month, month, and day of week. Evaluated in UTC.",
+          "example": "23 1 * * *"
+        },
+        "input": {
+          "$ref": "#/components/schemas/ScheduleWithCursorScheduleInput"
+        },
+        "nextRunAt": {
+          "type": "string",
+          "description": "When the schedule next runs. Absent if it has no future run.",
+          "format": "date-time"
+        },
+        "lastDispatchError": {
+          "type": "string",
+          "description": "Why the schedule most recently failed to start a run."
+        },
+        "lastDispatchErrorAt": {
+          "type": "string",
+          "description": "When the schedule most recently failed to start a run.",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "description": "A cron schedule that runs a task or flow with saved input."
     },
     "ListBlueprints200Response": {
       "type": "array",
@@ -33924,7 +33999,10 @@
         "1c-2g",
         "2c-4g",
         "4c-8g",
-        "8c-16g"
+        "8c-16g",
+        "16c-32g",
+        "32c-64g",
+        "32c-128g"
       ],
       "type": "string",
       "description": "The compute plan for the sandbox. The \u0060starter\u0060, \u0060standard\u0060, and \u0060pro\u0060 plans are deprecated.",
@@ -33935,7 +34013,10 @@
         "SandboxPlan1c2g",
         "SandboxPlan2c4g",
         "SandboxPlan4c8g",
-        "SandboxPlan8c16g"
+        "SandboxPlan8c16g",
+        "SandboxPlan16c32g",
+        "SandboxPlan32c64g",
+        "SandboxPlan32c128g"
       ],
       "x-ms-enum": {
         "name": "CreateSandboxRequestPlanAnyOf1",
@@ -33968,6 +34049,18 @@
           {
             "value": "8c-16g",
             "name": "Value8C16G"
+          },
+          {
+            "value": "16c-32g",
+            "name": "Value16C32G"
+          },
+          {
+            "value": "32c-64g",
+            "name": "Value32C64G"
+          },
+          {
+            "value": "32c-128g",
+            "name": "Value32C128G"
           }
         ]
       }
@@ -34233,6 +34326,11 @@
           }
         ]
       }
+    },
+    "ScheduleWithCursorScheduleInputAnyOf2": {
+      "type": "object",
+      "additionalProperties": {},
+      "description": "Named parameters passed to the task function as keyword arguments"
     }
   }
 }
