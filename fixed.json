@@ -8003,6 +8003,9 @@
           "400": {
             "$ref": "#/components/responses/400TaskRunMetricsBadRequest"
           },
+          "404": {
+            "$ref": "#/components/responses/404NotFound"
+          },
           "429": {
             "$ref": "#/components/responses/429RateLimit"
           },
@@ -8024,10 +8027,10 @@
         {
           "name": "resource",
           "in": "query",
-          "description": "Task ID to query. When multiple task IDs are provided, they are ORed together",
+          "description": "Workflow ID to query. When several workflow IDs are provided, their counts are summed. All of them must belong to one workspace and one region.",
           "schema": {
             "type": "string",
-            "example": "tsk-xxxxx"
+            "example": "wfl-xxxxx"
           }
         }
       ]
@@ -8046,6 +8049,9 @@
           },
           "400": {
             "$ref": "#/components/responses/400TaskRunMetricsBadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/404NotFound"
           },
           "429": {
             "$ref": "#/components/responses/429RateLimit"
@@ -23846,7 +23852,7 @@
             "items": {
               "$ref": "#/components/schemas/CreateBuildSource201ResponseServiceLinksItem"
             },
-            "description": "Services currently linked to this build source."
+            "description": "Services currently linked to this build source, leaving out PR previews."
           }
         }
       },
@@ -31794,7 +31800,7 @@
         }
       },
       "400TaskRunMetricsBadRequest": {
-        "description": "The request could not be understood by the server. The error body\u0027s\noptional \u0060code\u0060 field identifies specific failures that clients can\nhandle machine-readably.\n\nError codes:\n- \u0060multiple_regions\u0060: the queried resources span more than one region\n",
+        "description": "The request could not be understood by the server. The error body\u0027s\noptional \u0060code\u0060 field identifies specific failures that clients can\nhandle machine-readably.\n\nError codes:\n- \u0060multiple_regions\u0060: the queried resources span more than one region\n- \u0060too_many_resources\u0060: more than 500 resources were queried (\u0060/metrics/task-runs-completed\u0060 only)\n",
         "content": {
           "application/json": {
             "schema": {

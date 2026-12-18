@@ -102,7 +102,7 @@ namespace Soenneker.Render.OpenApiClient.Models
         public string ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("projectId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectId"); else _explicitNullProperties?.Remove("projectId"); } }
         private string _explicitNullValueProjectId = default!;
 #endif
-        /// <summary>Services currently linked to this build source.</summary>
+        /// <summary>Services currently linked to this build source, leaving out PR previews.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Render.OpenApiClient.Models.CreateBuildSource201ResponseServiceLinksItem>? ServiceLinks { get => _explicitNullValueServiceLinks; set { _explicitNullValueServiceLinks = value; AdditionalData?.Remove("serviceLinks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("serviceLinks"); else _explicitNullProperties?.Remove("serviceLinks"); } }
