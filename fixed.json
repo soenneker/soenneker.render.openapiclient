@@ -32924,7 +32924,8 @@
         "logical_replication_unavailable",
         "replication_slot_limit_reached",
         "logical_replication_operation_in_progress",
-        "maintenance_in_progress"
+        "maintenance_in_progress",
+        "shared_filesystem_in_use"
       ],
       "type": "string",
       "description": "The machine-readable codes that can appear in the error object\u0027s \u0022code\u0022 field. The field is a plain string so new codes are not breaking changes; this vocabulary exists so generated clients get typed constants. OpenAPI cannot deprecate individual enum values, so deprecation notes live in x-enum-descriptions.",
@@ -32974,7 +32975,8 @@
         "ErrorCodeLogicalReplicationUnavailable",
         "ErrorCodeReplicationSlotLimitReached",
         "ErrorCodeLogicalReplicationOperationInProgress",
-        "ErrorCodeMaintenanceInProgress"
+        "ErrorCodeMaintenanceInProgress",
+        "ErrorCodeSharedFilesystemInUse"
       ],
       "x-enum-descriptions": [
         "The scoped API token does not satisfy the endpoint\u0027s minimum scope requirements.",
@@ -33022,7 +33024,8 @@
         "A logical replication request for a Postgres database that can\u0027t use logical replication; the message lists the reasons.",
         "A replication slot create on a Postgres database that already has as many slots as its plan allows.",
         "A logical replication change requested while a different one is running on the same Postgres database.",
-        "A change refused because a maintenance is running on the resource; retry after it finishes."
+        "A change refused because a maintenance is running on the resource; retry after it finishes.",
+        "A shared filesystem delete failed because the shared filesystem is currently mounted."
       ],
       "x-ms-enum": {
         "name": "ErrorCode",
@@ -33211,6 +33214,10 @@
           {
             "value": "maintenance_in_progress",
             "name": "MaintenanceInProgress"
+          },
+          {
+            "value": "shared_filesystem_in_use",
+            "name": "SharedFilesystemInUse"
           }
         ]
       }
